@@ -40,34 +40,108 @@ Signed releases are available in the Releases section. Users are responsible for
 
 ## Installer CipherOS et Rmuse — Français
 
-> **Attention :** le déverrouillage et le flash peuvent effacer les données du Rabbit R1 et rendre l’appareil inutilisable. Sauvegardez vos données et n'intervenez que sur votre propre appareil.
+> **Attention :** déverrouiller le bootloader et flasher efface les données, réduit la protection au démarrage et peut rendre le R1 inutilisable. Sauvegardez vos données. Intervenez uniquement sur votre propre appareil.
 
-**Prérequis :** un Rabbit R1 chargé, un PC/Mac/Linux, un câble USB-C de données, Chrome et les [outils ADB/Fastboot](https://developer.android.com/tools/releases/platform-tools).
+### 1. Prérequis
 
-1. **Préparer le R1.** Suivez le [guide de déverrouillage officiel Rabbit](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) et utilisez le [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/) pour accéder au mode fastboot.
-2. **Installer CipherOS.** Téléchargez [CipherOS 6.0 pour Rabbit R1 (Android 15)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download) et suivez le [guide d’installation CipherOS](https://cipheros.org.in/blog/cipheros-on-rabbitr1). Vérifiez le modèle, le déverrouillage et l'intégrité de la ROM avant de flasher. Ne débranchez pas le câble pendant l’installation. La compatibilité Android 16 n'est pas encore confirmée.
-3. **Installer Rmuse.** Une fois Android démarré, téléchargez l’APK signé depuis [Releases](https://github.com/Eb0m/Rmuse-OS/releases/latest) et installez-le avec ADB autorisé : `adb install "Rmuse-x.y.z-release.apk"` (remplacez le nom par celui du fichier téléchargé).
-4. **Configurer Rmuse.** Ouvrez l’application, choisissez votre langue, ajoutez votre jeton SDK (QR code ou saisie), puis effectuez l’appairage. Le kiosque complet nécessite le provisionnement Android compatible et l'autorisation du bouton latéral.
+- Rabbit R1 chargé, ordinateur Windows/macOS/Linux, câble USB-C **de données**, au moins 7 Go libres.
+- [Android SDK Platform-Tools (ADB/Fastboot)](https://developer.android.com/tools/releases/platform-tools). Sur Windows, installez les pilotes indiqués dans le [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/).
+- Suivez le [guide officiel Rabbit](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) pour activer le mode développeur, déverrouiller le bootloader et accéder à fastboot.
 
-**Alternative :** l’[installateur Web de datasurfer82](https://r1-muse.pages.dev/) ([GitHub et documentation](https://github.com/datasurfer82/r1-muse)) installe aussi son propre Muse. Pour Rmuse, ne lui communiquez pas votre jeton ; privilégiez la ROM seule. Si une ancienne application de signature différente empêche l’installation, sa désinstallation efface ses données locales.
+### 2. Installer CipherOS
 
-**Besoin d’aide ?** Un agent ChatGPT, Claude ou Muse sur ordinateur, avec accès autorisé au terminal, peut vous accompagner. Validez vous-même les opérations de déverrouillage et d’effacement. Ne partagez pas votre mot de passe ni votre jeton.
+Téléchargez [CipherOS 6.0 pour Rabbit R1 (Android 15, bêta de mars 2025)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download). C'est la ROM de référence testée avec Rmuse (2 119 331 360 octets).
 
-Pour restaurer rabbitOS, utilisez le [Flash Tool officiel](https://rabbit-hmi-oss.github.io/flashing/) et les [firmwares d’origine](https://github.com/rabbit-hmi-oss/firmware/releases). Ne reverrouillez jamais le bootloader sur une ROM modifiée.
+SHA-256 de référence : `4a3adbb5202b43a6e64b26dfc6ff28761e8f185170b427eca25385a289b619ac` (empreinte du fichier, pas une signature de l’éditeur).
+
+Dans le terminal, vérifiez l'appareil :
+
+```sh
+fastboot devices
+fastboot getvar product
+fastboot getvar unlocked
+```
+
+Le produit doit être `k65v1_64_bsp` et le bootloader déverrouillé (`yes`). Si ce n'est pas le cas, arrêtez. Suivez le [guide officiel CipherOS](https://cipheros.org.in/blog/cipheros-on-rabbitr1), puis lancez depuis le dossier contenant l'image :
+
+```sh
+fastboot update "CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip" -w
+fastboot reboot
+```
+
+**L'option `-w` efface les données.** Ne débranchez pas le câble pendant les écritures. En cas d'erreur, arrêtez et consultez [la documentation de flash](https://wiki.cipheros.org.in/flashing/). Android 16 n'est pas encore validé avec Rmuse.
+
+### 3. Installer Rmuse
+
+Une fois Android démarré, activez et autorisez le débogage USB, puis téléchargez uniquement l'APK signé depuis [Releases](https://github.com/Eb0m/Rmuse-OS/releases/latest).
+
+```sh
+adb devices
+adb install "Rmuse-x.y.z-release.apk"
+```
+
+Remplacez le nom par celui du fichier téléchargé. Si la signature d'une ancienne application empêche l'installation, arrêtez : sa désinstallation effacerait ses données locales.
+
+### 4. Configurer l'application
+
+Ouvrez Rmuse, choisissez la langue, scannez ou saisissez votre **propre jeton SDK**, puis effectuez l'appairage avec Muse. Le kiosque permanent et le bouton latéral nécessitent un appareil Android correctement provisionné et l'autorisation d'accessibilité. L'APK seul ne confère pas les droits de [propriétaire de l'appareil](https://developer.android.com/work/dpc/dedicated-devices). Désactivez le débogage USB lorsqu'il n'est plus nécessaire.
+
+**Installateur Web alternatif :** [datasurfer82/r1-muse](https://github.com/datasurfer82/r1-muse) propose [un installateur Chrome](https://r1-muse.pages.dev/) qui installe aussi son propre Muse. Pour Rmuse, privilégiez la ROM seule et ne saisissez pas de jeton dans cet outil tiers. La ROM est distribuée par CipherOS, pas par Rmuse.
+
+**Assistance IA :** ChatGPT, Claude ou Muse en mode agent, avec accès autorisé à votre ordinateur et au terminal, peuvent vous accompagner. Validez vous-même les opérations de déverrouillage, d'effacement et de flash. Ne partagez jamais vos identifiants ni votre jeton.
+
+**Restauration :** utilisez le [Flash Tool officiel Rabbit](https://rabbit-hmi-oss.github.io/flashing/) et les [firmwares d'origine](https://github.com/rabbit-hmi-oss/firmware/releases). Ne reverrouillez jamais le bootloader sur une ROM modifiée.
 
 ## Installing CipherOS and Rmuse — English
 
-> **Warning:** unlocking and flashing may erase the Rabbit R1's data and render it unusable. Back up your data and only modify a device you own.
+> **Warning:** unlocking the bootloader and flashing erases data, weakens boot-time protection and may render the R1 unusable. Back up your data and only modify a device you own.
 
-**Requirements:** a charged Rabbit R1, a PC/Mac/Linux computer, a USB-C data cable, Chrome and [ADB/Fastboot tools](https://developer.android.com/tools/releases/platform-tools).
+### 1. Requirements
 
-1. **Prepare the R1.** Follow the [official Rabbit unlock guide](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) and use the [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/) to enter fastboot.
-2. **Install CipherOS.** Download [CipherOS 6.0 for Rabbit R1 (Android 15)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download) and follow the [CipherOS installation guide](https://cipheros.org.in/blog/cipheros-on-rabbitr1). Verify the device model, unlock status and ROM integrity before flashing. Keep the cable connected during installation. Android 16 compatibility is not yet confirmed.
-3. **Install Rmuse.** Once Android starts, download the signed APK from [Releases](https://github.com/Eb0m/Rmuse-OS/releases/latest) and install it using authorized ADB: `adb install "Rmuse-x.y.z-release.apk"` (replace the filename with your download).
-4. **Set up Rmuse.** Open the app, choose your language, add your SDK token (QR code or manual entry), and pair. Full kiosk mode requires compatible Android provisioning and side-button permission.
+- A charged Rabbit R1, a Windows/macOS/Linux computer, a USB-C **data** cable, at least 7 GB of free storage.
+- [Android SDK Platform-Tools (ADB/Fastboot)](https://developer.android.com/tools/releases/platform-tools). On Windows, install the drivers linked from the [Rabbit R1 Flash Tool](https://rabbit-hmi-oss.github.io/flashing/).
+- Follow the [official Rabbit unlock guide](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) to enable developer mode, unlock the bootloader and enter fastboot.
 
-**Alternative:** the [datasurfer82 Web installer](https://r1-muse.pages.dev/) ([GitHub and documentation](https://github.com/datasurfer82/r1-muse)) also installs its own Muse app. For Rmuse, do not provide your token there; prefer installing the ROM alone. If an older app with a different signature blocks installation, uninstalling it erases its local data.
+### 2. Install CipherOS
 
-**Need help?** An AI agent such as ChatGPT, Claude or Muse with authorized computer and terminal access can assist. Confirm unlock and wipe operations yourself. Never share your password or token.
+Download [CipherOS 6.0 for Rabbit R1 (Android 15, March 2025 beta)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download). This is the reference ROM tested with Rmuse (2,119,331,360 bytes).
 
-To restore rabbitOS, use the [official Flash Tool](https://rabbit-hmi-oss.github.io/flashing/) and [stock firmware](https://github.com/rabbit-hmi-oss/firmware/releases). Never relock the bootloader over a modified ROM.
+Reference SHA-256: `4a3adbb5202b43a6e64b26dfc6ff28761e8f185170b427eca25385a289b619ac` (file hash, not a publisher signature).
+
+In your terminal, check the device:
+
+```sh
+fastboot devices
+fastboot getvar product
+fastboot getvar unlocked
+```
+
+The product must be `k65v1_64_bsp` and the bootloader unlocked (`yes`). Stop if these checks fail. Follow the [official CipherOS guide](https://cipheros.org.in/blog/cipheros-on-rabbitr1), then run from the folder containing the image:
+
+```sh
+fastboot update "CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip" -w
+fastboot reboot
+```
+
+**The `-w` option erases data.** Keep the cable connected while writing. Stop on errors and consult the [flashing documentation](https://wiki.cipheros.org.in/flashing/). Android 16 compatibility has not been validated with Rmuse.
+
+### 3. Install Rmuse
+
+Once Android starts, enable and authorize USB debugging, then download only the signed APK from [Releases](https://github.com/Eb0m/Rmuse-OS/releases/latest).
+
+```sh
+adb devices
+adb install "Rmuse-x.y.z-release.apk"
+```
+
+Replace the filename with your download. If a differently signed older app blocks installation, stop: uninstalling it erases its local data.
+
+### 4. Set up the app
+
+Open Rmuse, choose your language, scan or enter **your own SDK token**, and complete Muse pairing. Permanent kiosk and the side button require a correctly provisioned Android device and accessibility permission. The APK alone does not grant [Device Owner](https://developer.android.com/work/dpc/dedicated-devices) privileges. Disable USB debugging when no longer needed.
+
+**Alternative Web installer:** [datasurfer82/r1-muse](https://github.com/datasurfer82/r1-muse) offers a [Chrome installer](https://r1-muse.pages.dev/) that also installs its own Muse app. For Rmuse, prefer the ROM-only route and do not enter your token in the third-party tool. CipherOS, not Rmuse, distributes the ROM.
+
+**AI assistance:** ChatGPT, Claude or Muse in agent mode with authorized computer and terminal access can assist. Confirm unlock, wipe and flash operations yourself. Never share credentials or your token.
+
+**Recovery:** use the [official Rabbit Flash Tool](https://rabbit-hmi-oss.github.io/flashing/) and [stock firmware](https://github.com/rabbit-hmi-oss/firmware/releases). Never relock the bootloader over a modified ROM.
