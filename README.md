@@ -19,6 +19,8 @@ Signed releases are available in the Releases section. Users are responsible for
 
 > **Attention :** seulement sur votre propre Rabbit R1. Déverrouiller le bootloader et flasher efface les données, réduit la protection au démarrage et peut rendre l'appareil inutilisable. Rabbit indique que le mode développeur annule sa garantie. Sauvegardez vos données et conservez une solution de restauration avant de commencer.
 
+> **Assistance par un agent IA :** si vous utilisez ChatGPT, Claude ou Muse en mode agent sur un PC ou Mac, avec accès autorisé à l'ordinateur et au terminal, l'agent peut vous accompagner et effectuer les étapes compatibles à votre place. Gardez le contrôle des confirmations de déverrouillage, d'effacement et de flash ; ne partagez jamais votre mot de passe ni votre jeton SDK dans la conversation.
+
 ### Préparer le Rabbit R1
 
 - Un ordinateur (Mac, Windows ou Linux), un câble USB-C **de données**, une batterie suffisamment chargée et au moins 7 Go libres.
@@ -48,6 +50,8 @@ Pour revenir à rabbitOS : suivez les indications du [Rabbit R1 Flash Tool offic
 ## Installing CipherOS and Rmuse — English
 
 > **Warning:** only modify a Rabbit R1 you own. Unlocking and flashing erase data, weaken boot-time protection and may render the device unusable. Rabbit says developer mode voids its warranty. Back up your data and prepare a recovery option beforehand.
+
+> **AI agent assistance:** if you use ChatGPT, Claude or Muse in agent mode on a PC or Mac, with authorized computer and terminal access, the agent can guide you and carry out supported steps on your behalf. Keep control of unlock, wipe and flash confirmations; never share your password or SDK token in the chat.
 
 ### Prepare your Rabbit R1
 
