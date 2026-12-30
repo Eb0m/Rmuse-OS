@@ -52,8 +52,6 @@ Signed releases are available in the Releases section. Users are responsible for
 
 Téléchargez [CipherOS 6.0 pour Rabbit R1 (Android 15, bêta de mars 2025)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download). C'est la ROM de référence testée avec Rmuse (2 119 331 360 octets).
 
-SHA-256 de référence : `4a3adbb5202b43a6e64b26dfc6ff28761e8f185170b427eca25385a289b619ac` (empreinte du fichier, pas une signature de l’éditeur).
-
 Dans le terminal, vérifiez l'appareil :
 
 ```sh
@@ -105,8 +103,6 @@ Ouvrez Rmuse, choisissez la langue, scannez ou saisissez votre **propre jeton SD
 ### 2. Install CipherOS
 
 Download [CipherOS 6.0 for Rabbit R1 (Android 15, March 2025 beta)](https://sourceforge.net/projects/cipheros/files/CipherOS-6/r1/CipherOS-6.0-ALTAIR-cipher_r1-20250316-1965-BETA-OFFICIAL-GAPPS-images.zip/download). This is the reference ROM tested with Rmuse (2,119,331,360 bytes).
-
-Reference SHA-256: `4a3adbb5202b43a6e64b26dfc6ff28761e8f185170b427eca25385a289b619ac` (file hash, not a publisher signature).
 
 In your terminal, check the device:
 
