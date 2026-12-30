@@ -6,12 +6,35 @@ Une réinterprétation non officielle de l’expérience Muse Charm pour Rabbit 
 
 Les versions signées sont disponibles dans les Releases. Installation Android sur Rabbit R1 à réaliser par l’utilisateur. Projet indépendant de Meta et Rabbit ; mentions légales et licences incluses dans l’APK.
 
+### Fonctionnalités
+
+- **Expérience Muse :** conversations vocales et textuelles, conversation principale et fils séparés.
+- **Appareil photo :** accès rapide par double-clic du bouton latéral, avec image et question vocale dans la conversation active.
+- **Dictée et navigation :** durée de dictée configurable, commandes physiques du Rabbit, suivi automatique des nouveaux messages uniquement lorsque vous êtes en bas du fil.
+- **Spaces :** accès aux Spaces retrouvés dans l’historique Muse accessible et actualisation manuelle.
+- **Personnalisation :** interface claire ou sombre, avatar et couleurs, disposition des six raccourcis personnalisable, avec retour aux réglages par défaut.
+- **Fonctions locales :** caméra, notes vocales, jeux, Wi-Fi, volume et luminosité ; exploration sans jeton possible.
+- **Langues :** français, anglais, allemand, espagnol, italien, russe, coréen et japonais.
+- **Connexion et protection :** saisie ou scan QR du jeton SDK, appairage Muse, verrouillage local et mode kiosque sur les appareils correctement provisionnés.
+- **Mises à jour :** téléchargements OTA signés avec vérification quotidienne et installation à la demande.
+
 ## English
 
 An unofficial reimagining of the Muse Charm experience for Rabbit R1, enhanced with additional features.
 
 Signed releases are available in the Releases section. Users are responsible for installing the Android application on their Rabbit R1. An independent project, unaffiliated with Meta or Rabbit; legal notices and licenses are included in the APK.
 
+### Features
+
+- **Muse experience:** voice and text conversations, a main conversation and separate threads.
+- **Camera:** quick access by double-clicking the side button, with a photo and voice question in the active conversation.
+- **Dictation and navigation:** configurable dictation length, physical Rabbit controls, automatic follow of new messages only while at the bottom of the thread.
+- **Spaces:** access to Spaces recovered from available Muse history and manual refresh.
+- **Personalization:** light or dark interface, avatar and accent colors, customizable six-shortcut layout, and restore default layout.
+- **Local features:** camera, voice notes, games, Wi-Fi, volume and brightness; explore without a token.
+- **Languages:** French, English, German, Spanish, Italian, Russian, Korean and Japanese.
+- **Connection and protection:** SDK token entry or QR scanning, Muse pairing, local lock and kiosk mode on correctly provisioned devices.
+- **Updates:** signed OTA downloads with a daily check and on-demand installation.
 
 ---
 
